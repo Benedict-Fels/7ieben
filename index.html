@@ -94,9 +94,9 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:18px;margin:
 .seat .pb{position:absolute;top:-10px;left:-6px;background:var(--pers);color:var(--navy);font-size:9px;font-weight:800;padding:2px 5px;border-radius:6px}
 #table.many .seat{width:78px;padding:5px 4px}
 #table.many .seat .sn{font-size:11.5px}
-.cb{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:12px;color:var(--navy)}
-.cb i{display:inline-block;width:11px;height:15px;border-radius:2.5px;background:var(--navy);position:relative}
-.cb i::after{content:"";position:absolute;left:3px;top:6px;width:5px;height:3px;border-radius:2px;background:var(--coral)}
+.cb{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:15px;color:var(--navy)}
+.cb i{display:inline-block;width:17px;height:24px;border-radius:3.5px;background:var(--navy);position:relative;box-shadow:2px 2px 0 #D9D0BE}
+.cb i::after{content:"";position:absolute;left:4px;top:9.5px;width:9px;height:5px;border-radius:3px;background:var(--coral)}
 
 /* Dice */
 .die{position:relative;display:inline-block;width:32px;height:32px;background:#fff;border-radius:22%;box-shadow:inset 0 0 0 1.5px #CFC6B4,0 1.5px 0 #CFC6B4;flex:none}
@@ -159,6 +159,14 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:18px;margin:
 #pendingBox .pa{flex:1;min-width:220px}
 #pendingBox .pa .btns{display:grid;gap:8px;margin-top:10px}
 @media(max-width:620px){#pendingBox .pb{flex-wrap:nowrap;gap:12px}#pendingBox .pc{width:44vw}#pendingBox .pa{min-width:0}#pendingBox .pa .btns{margin-top:0}#pendingBox .pa .row{flex-direction:column;align-items:stretch}#pendingBox button.big{padding:12px 10px;font-size:15px}.infoline{font-size:13px}}
+.fxb{background:#FFF1EA;box-shadow:inset 0 0 0 2px var(--coral)}
+.x2b{display:inline-block;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.fxchips{display:grid;gap:6px;margin-top:10px}
+.fxc{background:#F3EEE3;border-left:4px solid #EF8A2B;border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.3}
+.fxc b{font-weight:800;margin-right:4px}
+.dw{position:relative;display:inline-flex}
+.x2{position:absolute;top:-8px;left:-10px;background:var(--coral);color:#fff;font-size:10px;font-weight:800;padding:1px 4px;border-radius:5px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.pdice{display:flex;gap:10px;margin:2px 0 8px}
 .infoline{background:#F3EEE3;border-radius:10px;padding:8px 10px;font-size:14px;margin:6px 0}
 
 /* Cards (scaled with container units) */
@@ -2874,14 +2882,25 @@ const dieOf = p => p.die ? p.die : '?';
 function rollSpec(i){
   const z = barNums(i.bar); if(!z.length) return null; const notes = [];
   const no3 = () => { let v; while((v = d6()) === 3) notes.push('3 → neu'); return v; };
-  if(i.id === 'S1'){ const a=d6(), b=d6(), s=a+b; let c; do{ c = d6()+9; }while(c === s); return { marks:[s, c], info:`${a} + ${b} = ${s} und ${c-9} + 9 = ${c}` }; }
-  if(i.id === 'W1'){ const a = no3(); let b; do{ b = no3(); }while(b === a); return { marks:[a,b], info:`${a} und ${b}` + (notes.length?` (${notes.join(', ')})`:'') }; }
-  if(i.typ === 'Teiler'){ let v; while((v = d6()) < 3) notes.push(`${v} → neu`); return { marks:[v], info:`Teilerzahl ${v}` + (notes.length?` (${notes.join(', ')})`:'') }; }
-  if(i.bar.form === 'L'){ const a=d6(), b=d6(); return { marks:[a+b], info:`${a} + ${b} = ${a+b}` }; }
-  if(z[0] === 10){ const v = d6(); return { marks:[v+9], info:`${v} + 9 = ${v+9}` }; }
-  if(z[0] === 4){ const v = d6(); return { marks:[v+3], info:`${v} + 3 = ${v+3}` }; }
-  if(z.includes(3)){ const v = d6(); return { marks:[v], info:`Gewürfelt: ${v}` }; }
-  const v = no3(); return { marks:[v], info:`Gewürfelt: ${v}` + (notes.length?` (${notes.join(', ')})`:'') };
+  if(i.id === 'S1'){ const a=d6(), b=d6(), s=a+b; let c; do{ c = d6()+9; }while(c === s); return { dice:[a, b, c-9], marks:[s, c], info:`${a} + ${b} = ${s} und ${c-9} + 9 = ${c}` }; }
+  if(i.id === 'W1'){ const a = no3(); let b; do{ b = no3(); }while(b === a); return { dice:[a, b], marks:[a,b], info:`${a} und ${b}` + (notes.length?` (${notes.join(', ')})`:'') }; }
+  if(i.typ === 'Teiler'){ let v; while((v = d6()) < 3) notes.push(`${v} → neu`); return { dice:[v], marks:[v], info:`Teilerzahl ${v}` + (notes.length?` (${notes.join(', ')})`:'') }; }
+  if(i.bar.form === 'L'){ const a=d6(), b=d6(); return { dice:[a, b], marks:[a+b], info:`${a} + ${b} = ${a+b}` }; }
+  if(z[0] === 10){ const v = d6(); return { dice:[v], marks:[v+9], info:`${v} + 9 = ${v+9}` }; }
+  if(z[0] === 4){ const v = d6(); return { dice:[v], marks:[v+3], info:`${v} + 3 = ${v+3}` }; }
+  if(z.includes(3)){ const v = d6(); return { dice:[v], marks:[v], info:`Gewürfelt: ${v}` }; }
+  const v = no3(); return { dice:[v], marks:[v], info:`Gewürfelt: ${v}` + (notes.length?` (${notes.join(', ')})`:'') };
+}
+
+// Welche Notausgang-relevanten Karten wirken gerade auf Spieler pid? (funktioniert mit S und VIEW)
+function effects(st, pid){
+  const ruleOn = id => CATS.some(([c]) => !(st.paused || {})[c] && (st.active[c] || []).some(r => r.id === id));
+  const roundOn = id => (st.roundCards || []).some(rc => rc.inst.id === id);
+  const pl = st.players.find(p => p.id === pid);
+  const persOn = id => !!pl && pl.personal.some(pc => pc.inst.id === id);
+  const double = persOn('PE07');
+  return { step: double ? 2 : 1, double, gluck: ruleOn('N2'), serie: ruleOn('N3'), fee: ruleOn('N4'), lives: ruleOn('N6'),
+    free: ruleOn('N7'), ohneNetz: roundOn('RS03'), pech: persOn('PE06'), feigling: ruleOn('B3'), livesUsed: !!(st.lives || {})[pid] };
 }
 
 const HOST_ONLY = new Set(['start','move','kick','setting','undo','restart']);
@@ -2956,14 +2975,33 @@ function reduce(pid, me, a){
     }
     case 'roll': {
       if(S.holder !== pid) return 'Nimm dir zuerst den Würfel';
-      let pre = '';
+      let pre = '', note = '', hints = [];
+      const fx = effects(S, pid), mode = a.mode || 'normal';
       if(a.ex){
+        if(fx.ohneNetz) return 'Ohne Netz: Diese Runde gibt es keinen Notausgang';
         if(!me.die) return 'Würfle zuerst deinen eigenen Würfel';
-        if(me.die >= 6) return 'Dein Würfel steht auf 6 – kein Notausgang mehr';
-        const old = me.die; me.die++; pre = `Notausgang (eigener Würfel ${old} → ${me.die}), `;
+        if(mode === 'lives'){
+          if(!fx.lives) return 'Sieben Leben ist nicht aktiv';
+          if(me.die < 6) return 'Sieben Leben gilt nur, wenn dein Würfel auf 6 steht';
+          if(fx.livesUsed) return 'Sieben Leben hast du diese Runde schon genutzt';
+        } else if(mode === 'free'){
+          if(!fx.free) return 'Teiler-Freifahrt ist nicht aktiv';
+        } else if(me.die >= 6) return 'Dein Würfel steht auf 6 – kein Notausgang mehr';
       }
       const v = d6(); const again = S.rolled;
-      S.shared = { value:v, by:pid, ex:!!a.ex, rollId:++SEQ, own:me.die };
+      if(a.ex){
+        const old = me.die;
+        if(mode === 'lives'){ me.die = 1; S.lives = S.lives || {}; S.lives[pid] = true; note = 'Sieben Leben: 6 → 1'; hints.push(`${n} trinkt (Sieben Leben)`); }
+        else if(mode === 'free'){ note = 'Teiler-Freifahrt: Würfel bleibt stehen'; }
+        else if(fx.gluck){
+          if(v % 2 === 0) note = `Glückspiel: ${v} ist gerade – Würfel bleibt stehen`;
+          else { me.die = Math.min(6, old + 2 * fx.step); note = `Glückspiel: ${v} ist ungerade – +${2 * fx.step}`; }
+        } else { me.die = Math.min(6, old + fx.step); if(fx.double) note = 'Doppeltes Pech: +2'; }
+        if(fx.fee) hints.push(`Notausgang-Gebühr: ${n} trinkt`);
+        if(fx.feigling) hints.push('Alle rufen „Feigling!“');
+        pre = `Notausgang (eigener Würfel ${old} → ${me.die}${note ? '; ' + note : ''}), `;
+      }
+      S.shared = { value:v, by:pid, ex:!!a.ex, rollId:++SEQ, own:me.die, exNote:note, exHints:hints };
       S.rolled = true;
       addLog(`${n}${pre ? ': ' + pre : ' '}würfelt ${v}${again ? ' (nochmal gewürfelt)' : ''}`);
       return null;
@@ -2972,7 +3010,7 @@ function reduce(pid, me, a){
       const t = P(a.pid); if(!t) return 'Spieler nicht gefunden';
       const old = t.die; let nv;
       if(a.op === 'set') nv = Math.max(1, Math.min(6, a.v|0));
-      else { if(!old) return 'Dieser Würfel liegt noch nicht'; nv = Math.max(1, Math.min(6, old + (a.op === 'inc' ? 1 : -1))); }
+      else { if(!old) return 'Dieser Würfel liegt noch nicht'; nv = Math.max(1, Math.min(6, old + (a.op === 'inc2' ? 2 : a.op === 'inc' ? 1 : -1))); }
       if(nv === old) return 'NOOP';
       t.die = nv; addLog(`${n}: ${t.id === pid ? 'eigenen Würfel' : 'Würfel von ' + t.name} ${old || '?'} → ${nv}`); return null;
     }
@@ -2992,7 +3030,7 @@ function reduce(pid, me, a){
       S.prevLog = S.log.concat([{ text:`${n} hat verloren` }]); S.log = [];
       S.round++; S.players.forEach(p => p.die = null); S.holder = null; S.rolled = false;
       S.shared = { value:null, by:null, ex:false, rollId:S.shared.rollId };
-      S.roundCards.forEach(rc => discardAction(rc.inst)); S.roundCards = []; S.paused = {};
+      S.roundCards.forEach(rc => discardAction(rc.inst)); S.roundCards = []; S.paused = {}; S.lives = {};
       addLog(`${n} hat Runde ${S.round-1} verloren (${me.losses}. Niederlage), trinkt, zieht eine Regel- und eine Aktionskarte.`);
       addLog(`Runde ${S.round}: Jeder würfelt seinen eigenen Würfel.`);
       announce({ kind:'lost', by:pid, losses:me.losses });
@@ -3070,14 +3108,14 @@ function reduce(pid, me, a){
     if(pid !== cur.by && pid !== S.hostPid) return `${nm(cur.by)} entscheidet über diese Regel`;
     const ri = ruleInfo(cur.inst);
     switch(a.k){
-      case 'pRoll': { const sp = rollSpec(ri); if(!sp) return 'Diese Karte hat keine Zahlenleiste'; cur.inst.marks = sp.marks; cur.info = sp.info; addLog(`${n} würfelt für „${ri.title}“: ${sp.info}`); return null; }
+      case 'pRoll': { const sp = rollSpec(ri); if(!sp) return 'Diese Karte hat keine Zahlenleiste'; cur.inst.marks = sp.marks; cur.info = sp.info; cur.dice = sp.dice; cur.rollAnim = ++SEQ; addLog(`${n} würfelt für „${ri.title}“: ${sp.info}`); return null; }
       case 'pMark': {
         const z = barNums(ri.bar); const v = +a.n; if(!z.includes(v)) return 'NOOP';
         const max = (ri.id === 'W1' || ri.id === 'S1') ? 2 : 1; const m = cur.inst.marks || [];
         if(m.includes(v)) cur.inst.marks = m.filter(x => x !== v); else { m.push(v); while(m.length > max) m.shift(); cur.inst.marks = m; }
         return null;
       }
-      case 'pTheme': { const t = d6(); cur.theme = `${t}: ${THEMES[t]}`; addLog(`${n} würfelt ein Kunstname-Thema: ${THEMES[t]}`); return null; }
+      case 'pTheme': { const t = d6(); cur.theme = `${t}: ${THEMES[t]}`; cur.dice = [t]; cur.rollAnim = ++SEQ; addLog(`${n} würfelt ein Kunstname-Thema: ${THEMES[t]}`); return null; }
       case 'pEdit': {
         const title = clip(a.title, 40), text = clip(a.text, 300);
         if(!title) return 'Der Titel darf nicht leer sein';
@@ -3090,11 +3128,11 @@ function reduce(pid, me, a){
         if(!title) return 'Gib deiner Regel einen Titel'; if(!CATLABEL[a.cat]) return 'Wähle eine Kategorie';
         if(cur.inst.id !== 'R-BLANKO') discardRule(cur.inst);
         cur.inst = { uid:'c' + (S.nextUid++), id:'R-BLANKO', title, text, cat:a.cat, marks:[], name: clip(a.name, 40) };
-        cur.info = null; cur.theme = null; addLog(`${n} denkt sich eine eigene Regel aus: „${title}“`); return null;
+        cur.info = null; cur.theme = null; cur.dice = null; addLog(`${n} denkt sich eine eigene Regel aus: „${title}“`); return null;
       }
       case 'pRedraw': {
         const r = drawRule(); if(!r) return 'Keine Regelkarten mehr übrig';
-        discardRule(cur.inst); cur.inst = r; cur.info = null; cur.theme = null; addLog(`${n} legt „${ri.title}“ ab und zieht neu`); return null;
+        discardRule(cur.inst); cur.inst = r; cur.info = null; cur.theme = null; cur.dice = null; addLog(`${n} legt „${ri.title}“ ab und zieht neu`); return null;
       }
       case 'pAccept': {
         if(!ri.cat || ri.unwritten) return 'Beschrifte die Karte zuerst';
@@ -3118,14 +3156,24 @@ function reduce(pid, me, a){
 }
 
 // ======================= OBERFLÄCHE =======================
-let maxRoll = null, lastEid = null, logOpen = false, prevOpen = false;
+let maxPend = 0, maxRoll = null, lastEid = null, logOpen = false, prevOpen = false;
 function onState(v, you){
   const first = VIEW === null;
   VIEW = v; ME.pid = you;
   if(first){ maxRoll = v.shared.rollId; lastEid = v.announce ? v.announce.eid : 0; }
+  const pc = v.pending && v.pending[0];
+  if(first) maxPend = pc && pc.rollAnim || 0;
+  let pendAnim = false;
+  if(pc && pc.rollAnim && pc.rollAnim > maxPend && pc.dice){ maxPend = pc.rollAnim; pendAnim = true; ANIM.pend = true; pc.dice.forEach((_, k) => ANIM['pd-' + k] = true); }
   render();
+  if(pendAnim){
+    rattle(); buzz([25, 40, 25, 40, 60]);
+    const ids = pc.dice.map((_, k) => 'pd-' + k);
+    ids.forEach(id => delete ANIM[id]);
+    animateDie(ids, id => { const c = VIEW.pending && VIEW.pending[0]; return c && c.dice ? c.dice[+id.slice(3)] : 1; }, Object.fromEntries(ids.map(id => [id, 'md'])), () => { delete ANIM.pend; if($('#pendingBox')) renderPending(); });
+  }
   refreshModal();
-  if(v.shared.rollId > maxRoll){ maxRoll = v.shared.rollId; animateRoll(); }
+  if(v.shared.rollId > maxRoll){ maxRoll = v.shared.rollId; animateRoll(); if(v.shared.ex && v.shared.exHints && v.shared.exHints.length) setTimeout(() => toast(v.shared.exHints.join(' · ')), 750); }
   if(v.announce && v.announce.eid > lastEid){ lastEid = v.announce.eid; if(v.announce.kind === 'own') animateOwn(v.announce.by); showAnnounce(v.announce); }
 }
 const me = () => VIEW && VIEW.players.find(p => p.id === ME.pid);
@@ -3177,7 +3225,7 @@ function renderTable(){
     return `<div class="${cls}" style="left:${x}%;top:${y}%" data-a="seat" data-pid="${p.id}">
       ${VIEW.holder === p.id ? '<span class="hb">AM ZUG</span>' : ''}${p.personal.length ? `<span class="pb">${p.personal.length}✦</span>` : ''}
       <div class="sn">${esc(p.name)}${p.online ? '' : ' ⚠'}</div>
-      <div class="sr">${ANIM['sd-' + p.id] ? dieHTML(d6(), (p.id === ME.pid ? 'mine ' : '') + 'rolling', 'sd-' + p.id) : dieHTML(p.die, p.id === ME.pid ? 'mine' : '', 'sd-' + p.id)}<span class="cb"><i></i>${p.handCount}</span></div>
+      <div class="sr"><span class="dw">${ANIM['sd-' + p.id] ? dieHTML(d6(), (p.id === ME.pid ? 'mine ' : '') + 'rolling', 'sd-' + p.id) : dieHTML(p.die, p.id === ME.pid ? 'mine' : '', 'sd-' + p.id)}${p.personal.some(pc => pc.inst.id === 'PE07') ? '<b class="x2" title="Doppeltes Pech">+2</b>' : ''}</span><span class="cb"><i></i>${p.handCount}</span></div>
       <div class="sf"><span title="Niederlagen">☠ ${p.losses}</span></div></div>`;
   }).join('');
   $('#seats').innerHTML = seats;
@@ -3198,7 +3246,7 @@ function renderTable(){
   const cap = $('#tcap');
   cap.style.top = !hp ? '63%' : (dy > 55 ? '36%' : '64%');
   cap.innerHTML = sh.value
-    ? `<b>${esc(pname(sh.by))}</b> hat gewürfelt${sh.ex ? '<br><span class="tagx">Notausgang</span>' : ''}${VIEW.holder && VIEW.holder !== sh.by ? `<div class="sub">jetzt bei ${esc(pname(VIEW.holder))}</div>` : ''}`
+    ? `<b>${esc(pname(sh.by))}</b> hat gewürfelt${sh.ex ? '<br><span class="tagx">Notausgang</span>' + (sh.exNote ? `<div class="sub" style="opacity:.85">${esc(sh.exNote)}</div>` : '') : ''}${VIEW.holder && VIEW.holder !== sh.by ? `<div class="sub">jetzt bei ${esc(pname(VIEW.holder))}</div>` : ''}`
     : `Runde ${VIEW.round}<div class="sub">${VIEW.holder ? esc(pname(VIEW.holder)) + ' hat den Würfel' : 'noch kein Wurf'}</div>`;
 }
 function renderControls(){
@@ -3209,10 +3257,29 @@ function renderControls(){
   if(VIEW.holder === m.id){
     const rolledByMe = VIEW.rolled && VIEW.shared.by === m.id;
     if(!rolledByMe){
-      const exOk = m.die && m.die < 6;
+      const fx = effects(VIEW, m.id), d = m.die;
+      let ex;
+      if(fx.ohneNetz) ex = `<button class="big" disabled>Kein Notausgang<br><small>„Ohne Netz“</small></button>`;
+      else if(!d) ex = `<button class="big" disabled>Notausgang</button>`;
+      else if(d >= 6) ex = fx.lives && !fx.livesUsed
+        ? `<button class="big fxb" data-a="rollEx" data-mode="lives">Sieben Leben<br><small>6 → 1, dafür trinken</small></button>`
+        : `<button class="big" disabled>Kein Notausgang (6)</button>`;
+      else if(fx.gluck) ex = `<button class="big fxb" data-a="rollEx">Notausgang<br><small>Glückspiel: gerade bleibt, ungerade +${2 * fx.step}</small></button>`;
+      else ex = `<button class="big ${fx.double ? 'fxb' : ''}" data-a="rollEx">Notausgang${fx.double ? '<span class="x2b">+2</span>' : ''}<br><small>${d} → ${Math.min(6, d + fx.step)}</small></button>`;
+      const chips = [];
+      if(fx.double) chips.push(['Doppeltes Pech', 'Notausgang dreht um 2 hoch']);
+      if(fx.pech) chips.push(['Pechvogel', 'Vor deinem Zug würfeln: 1–3 = kein Notausgang']);
+      if(fx.gluck) chips.push(['Glückspiel', 'Beim Notausgang zuerst würfeln']);
+      if(fx.serie && VIEW.shared.ex) chips.push(['Keine Serie', `Letzter Zug (${esc(pname(VIEW.shared.by))}) war schon ein Notausgang`]);
+      if(fx.fee) chips.push(['Gebühr', 'Notausgang kostet einen Schluck']);
+      if(fx.feigling) chips.push(['Feigling', 'Beim Notausgang rufen alle „Feigling!“']);
+      if(fx.lives && !fx.livesUsed && d && d < 6) chips.push(['Sieben Leben', 'Bei 6 einmal pro Runde zurück auf 1']);
+      if(fx.free) chips.push(['Teiler-Freifahrt', 'Bei teilbarer Summe Notausgang ohne Hochdrehen']);
+      if(fx.ohneNetz){ chips.length = 0; chips.push(['Ohne Netz', 'Diese Runde gibt es keinen Notausgang']); }
       h += `<div class="status">Du hast den Würfel. Weiterspielen oder Notausgang?</div>
-        <div class="grid2"><button class="dark big" data-a="roll">Würfeln</button>
-        <button class="big" data-a="rollEx" ${exOk ? '' : 'disabled'}>${!m.die ? 'Notausgang' : m.die >= 6 ? 'Kein Notausgang (6)' : `Notausgang <small>(${m.die} → ${m.die+1})</small>`}</button></div>`;
+        <div class="grid2"><button class="dark big" data-a="roll">Würfeln</button>${ex}</div>
+        ${fx.free && d && !fx.ohneNetz ? `<button class="fxb" style="width:100%;margin-top:8px" data-a="rollEx" data-mode="free">Teiler-Freifahrt: Notausgang ohne Hochdrehen</button>` : ''}
+        ${chips.length ? `<div class="fxchips">${chips.map(([t, x]) => `<div class="fxc"><b>${t}</b> ${x}</div>`).join('')}</div>` : ''}`;
     } else {
       h += `<div class="status"><b>Sag die neue Summe an!</b><br><span class="muted">Wer als Nächstes dran ist, nimmt sich den Würfel.</span></div>
         <div style="text-align:center"><button class="linkbtn" data-a="reroll">Nochmal würfeln (z. B. „Zweiter Versuch“)</button></div>`;
@@ -3254,10 +3321,10 @@ function renderPers(){
   box.innerHTML = all.length ? `<h2>Flüche & Meister</h2><div class="tiles">${all.map(({p, pc}) => actTile(pc.inst, `data-a="pers" data-uid="${pc.inst.uid}"`, `<div class="x" style="margin-top:6px;color:#5CC8B0;font-weight:700">liegt bei ${esc(p.name)}</div>`)).join('')}</div>` : '';
 }
 function renderLog(){
-  const li = l => l.map(e => `<li>${esc(e.text)}</li>`).join('');
+  const li = l => l.slice().reverse().map(e => `<li>${esc(e.text)}</li>`).join('');
   $('#logBox').innerHTML = `<h2>Verlauf</h2>
-    <details class="log" id="logD" ${logOpen ? 'open' : ''}><summary>Diese Runde (${VIEW.log.length})</summary><ol>${li(VIEW.log)}</ol></details>
-    ${VIEW.prevLog && VIEW.prevLog.length ? `<details class="log" id="prevD" ${prevOpen ? 'open' : ''}><summary>Vorige Runde (${VIEW.prevLog.length})</summary><ol>${li(VIEW.prevLog)}</ol></details>` : ''}`;
+    <details class="log" id="logD" ${logOpen ? 'open' : ''}><summary>Diese Runde (${VIEW.log.length}) · neueste oben</summary><ol reversed>${li(VIEW.log)}</ol></details>
+    ${VIEW.prevLog && VIEW.prevLog.length ? `<details class="log" id="prevD" ${prevOpen ? 'open' : ''}><summary>Vorige Runde (${VIEW.prevLog.length})</summary><ol reversed>${li(VIEW.prevLog)}</ol></details>` : ''}`;
   const d = $('#logD'); if(d) d.addEventListener('toggle', () => logOpen = d.open);
   const p = $('#prevD'); if(p) p.addEventListener('toggle', () => prevOpen = p.open);
 }
@@ -3265,23 +3332,27 @@ function renderPending(){
   const box = $('#pendingBox'); const cur = VIEW.pending && VIEW.pending[0];
   box.classList.toggle('hidden', !cur);
   if(!cur){ box.innerHTML = ''; return; }
-  const ri = ruleInfo(cur.inst); const mine = cur.by === ME.pid || isHost();
+  const rolling = !!ANIM.pend;
+  const ri = ruleInfo(rolling ? Object.assign({}, cur.inst, { marks:[] }) : cur.inst); const mine = cur.by === ME.pid || isHost();
   const who = esc(pname(cur.by));
+  const dice = cur.dice ? `<div class="pdice">${cur.dice.map((v, k) => ANIM['pd-' + k] ? dieHTML(d6(), 'md rolling', 'pd-' + k) : dieHTML(v, 'md', 'pd-' + k)).join('')}</div>` : '';
   const hasBar = !!ri.bar; const isKn = ri.cat === 'Kunstnamen';
   let ctr = '';
   if(mine){
     if(ri.unwritten){
       ctr = `<button class="pri big" data-a="pOwn">Leere Karte beschriften</button><button class="ghost" data-a="pRedraw">Ablegen & neu ziehen</button>`;
     } else {
-      if(hasBar && !ri.marks.length) ctr += `<button class="dark big" data-a="pRoll">🎲 Zahl auswürfeln</button>`;
+      if(hasBar && !ri.marks.length && !rolling) ctr += `<button class="dark big" data-a="pRoll">🎲 Zahl auswürfeln</button>`;
       if(isKn) ctr += `<button data-a="pTheme">Thema würfeln</button>`;
       ctr += `<button class="pri big" data-a="pAccept">✓ Regel übernehmen</button>
         <div class="row"><button class="sm" data-a="pEdit">Abwandeln</button><button class="sm" data-a="pOwn">Eigene Regel</button><button class="sm" data-a="pRedraw">Neu ziehen</button></div>`;
     }
   }
   const infos = [
-    cur.info ? `<div class="infoline">🎲 ${esc(cur.info)}</div>` : '',
-    cur.theme ? `<div class="infoline">Thema: <b>${esc(cur.theme)}</b></div>` : '',
+    dice,
+    rolling ? `<div class="infoline">🎲 Es wird gewürfelt …</div>` : '',
+    cur.info && !rolling ? `<div class="infoline">🎲 ${esc(cur.info)}</div>` : '',
+    cur.theme && !rolling ? `<div class="infoline">Thema: <b>${esc(cur.theme)}</b></div>` : '',
     hasBar && mine ? `<div class="muted" style="font-size:12.5px;margin:4px 0">Tipp: Zahlen auf der Leiste lassen sich antippen, um die Markierung zu ändern.</div>` : '',
     (VIEW.active[ri.cat] || []).length >= 3 && !PASCH.includes(ri.id) ? `<div class="infoline">Die Kategorie ist voll – beim Übernehmen fliegt eine alte Regel raus.</div>` : '',
     PASCH.includes(ri.id) && (VIEW.active.Extra || []).some(r => PASCH.includes(r.id)) ? `<div class="infoline">Es gilt nur eine Pasch-Regel – die alte wird ersetzt.</div>` : ''
@@ -3293,7 +3364,7 @@ function renderPending(){
 
 // ---------- Würfelanimation ----------
 const ANIM = {};
-function animateDie(ids, getFinal, baseCls){
+function animateDie(ids, getFinal, baseCls, onDone){
   ids.forEach(id => ANIM[id] = true);
   let k = 0;
   const tick = () => {
@@ -3303,7 +3374,7 @@ function animateDie(ids, getFinal, baseCls){
       const cls = (baseCls[id] || '') + (last ? ' landed' : ' rolling');
       el.outerHTML = dieHTML(last ? getFinal(id) : d6(), cls, id);
     });
-    if(!last) setTimeout(tick, 70); else { ids.forEach(id => delete ANIM[id]); refreshModal(); }
+    if(!last) setTimeout(tick, 70); else { ids.forEach(id => delete ANIM[id]); refreshModal(); if(onDone) onDone(); }
   };
   tick();
 }
@@ -3373,7 +3444,7 @@ function seatModal(pid){
         <div><div class="muted" style="font-size:12px;font-weight:800;letter-spacing:.06em">${self ? 'DEIN WÜRFEL' : 'EIGENER WÜRFEL'}</div><div class="dnum">${ANIM['md-' + pid] ? '…' : (p.die || '–')}</div></div></div>
       <button class="dark big" data-a="dieReroll" data-pid="${pid}">🎲 ${p.die ? 'Neu würfeln' : 'Würfeln'}</button>
       <p class="muted" style="font-size:12.5px;margin:6px 0 10px">Für Karten, die neu würfeln, hoch-/runterdrehen oder tauschen lassen.</p>
-      <div class="seg"><button data-a="dieOp" data-op="dec" data-pid="${pid}">− 1</button><button data-a="dieOp" data-op="inc" data-pid="${pid}">+ 1</button></div>
+      <div class="seg"><button data-a="dieOp" data-op="dec" data-pid="${pid}">− 1</button><button data-a="dieOp" data-op="inc" data-pid="${pid}">+ 1</button>${p.personal.some(pc => pc.inst.id === 'PE07') ? `<button class="fxb" data-a="dieOp" data-op="inc2" data-pid="${pid}">+ 2 <small>Doppeltes Pech</small></button>` : ''}</div>
       <label class="f">Auf Zahl setzen</label><div class="seg">${[1,2,3,4,5,6].map(v => `<button class="sm" data-a="dieSet" data-v="${v}" data-pid="${pid}">${v}</button>`).join('')}</div>
       ${others.length ? `<label class="f">Würfel tauschen mit</label><div class="chips">${others.map(o => `<button class="chip" data-a="dieSwap" data-a1="${pid}" data-b="${o.id}">${esc(o.name)} (${o.die || '?'})</button>`).join('')}</div>` : ''}
       ${p.personal.length ? `<label class="f">Liegt bei ${esc(p.name)}</label><div class="tiles">${p.personal.map(pc => actTile(pc.inst, `data-a="pers" data-uid="${pc.inst.uid}"`)).join('')}</div>` : ''}`;
@@ -3571,7 +3642,7 @@ const H = {
   confirmOk: () => { const f = CONFIRM; CONFIRM = null; closeModal(); if(f) f(); },
   take: () => act({ k:'take' }),
   roll: () => act({ k:'roll' }),
-  rollEx: () => act({ k:'roll', ex:true }),
+  rollEx: d => act({ k:'roll', ex:true, mode:d.mode }),
   reroll: () => confirmModal('Nochmal würfeln?', 'Nur erlaubt, wenn eine Karte das erlaubt (z. B. „Zweiter Versuch“). Der neue Wurf ersetzt den alten.', 'Nochmal würfeln', () => act({ k:'roll' }), 'dark'),
   rollOwn: () => act({ k:'rollOwn' }),
   fifteen: () => confirmModal('Genau 15?', 'Du ziehst eine Aktionskarte auf die Hand.', 'Ja, genau 15!', () => act({ k:'fifteen' })),
