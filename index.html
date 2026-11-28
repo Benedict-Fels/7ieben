@@ -3520,7 +3520,7 @@ function renderStart(){
   $('#root').innerHTML = `<div id="start">${logoHTML(false)}<div class="tag">Das Würfel- und Trinkspiel – jeder am eigenen Handy</div>
     ${host && fresh(host.t) && !code ? `<div class="panel"><h2>Weiterspielen</h2><p class="muted" style="margin-top:0">Du hast Raum <b>${esc(host.S.code)}</b> eröffnet.</p><button class="pri big" id="b_resume">Spiel ${esc(host.S.code)} fortsetzen</button></div>` : ''}
     ${cl && fresh(cl.t) && (!code || code === cl.code) && !(host && fresh(host.t) && !code) ? `<div class="panel"><h2>Weiterspielen</h2><button class="pri big" id="b_rejoin">Zurück in Raum ${esc(cl.code)} als ${esc(cl.name)}</button></div>` : ''}
-    <div class="panel"><label class="f" style="margin-top:0">Dein Name</label><input id="i_name" maxlength="16" value="${esc(name)}" placeholder="z. B. Bene" autocomplete="nickname">
+    <div class="panel"><label class="f" style="margin-top:0">Dein Name</label><input id="i_name" maxlength="16" value="${esc(name)}" placeholder="z. B. Uwe" autocomplete="nickname">
       ${code ? '' : `<button class="dark big" style="margin-top:14px" id="b_create">Neues Spiel erstellen</button><div class="or">oder einem Spiel beitreten</div>`}
       ${code ? '<label class="f">Raumcode</label>' : ''}
       <input id="i_code" class="codein" maxlength="4" value="${esc(code)}" placeholder="CODE" autocapitalize="characters" autocomplete="off">
